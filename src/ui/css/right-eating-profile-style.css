@@ -1,0 +1,126 @@
+.image-wrapper {
+	overflow-x: hidden;
+	display: flex;
+	justify-content: center;
+}
+
+.profile-wrapper {
+	position: absolute;
+	padding: 10px;
+	top: 150px;
+	width: 100%;
+}
+
+.profile {
+	width: 40%;
+	min-width: 300px;
+	margin: auto;
+	text-align: center;
+	border: solid 1px green;
+	padding: 80px 25px;
+	background-color: rgb(255,255,255,0.8);
+}
+
+.profile__name {
+	margin-bottom: 30px;
+}
+
+.profile__last-name {
+	
+}
+
+.profile__new-name {
+	display: none;
+}
+
+.profile__name-change-button {
+	
+}
+
+.profile__name-change-button-save {
+	display: none;
+}
+
+.profile__last-login {
+	
+}
+
+.profile__password-change {
+	
+}
+
+.profile__login {
+	margin-bottom: 30px;
+}
+
+.profile__new-login {
+	display: none;
+}
+
+.profile__login-change-button {
+	
+}
+
+.profile__login-change-cancel-button {
+	display: none;
+}
+
+.profile__new-login-change-button-save {
+	display: none;
+}
+
+.profile__password {
+	
+}
+
+.profile__password-change {
+	
+}
+
+.profile__password-button-save {
+	
+}
+
+.profile__gender {
+	margin-bottom: 30px;
+}
+
+.profile__gender-label {
+	
+}
+
+.profile__gender-select {
+	
+}
+
+.profile__background,
+.login-background{
+	min-height: 710px;
+	flex-grow: 1;
+	width: max-content;
+}
+
+.profile__login_changing .profile__new-login,
+.profile__login_changing .profile__login-change-cancel-button,
+.profile__login_changing .profile__new-login-change-button-save {
+  display: inline-block;
+}
+
+.profile__login_changing .profile__last-login,
+.profile__login_changing .profile__login-change-button {
+  display: none;
+}
+
+.profile__password-change {
+    margin: 5px 0;
+}
+
+.profile__password-last {
+    margin-bottom: 5px;     
+}
+
+@media screen and (max-width: 270px) {
+	.under-header {
+		margin-top: 79px !important;
+	}
+}

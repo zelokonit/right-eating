@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Right Eating &#8212; система учета питания</title>
+    <meta name="keywords" content="" />
+    <meta name="description" content="" />
+    <meta name="viewport" http-equiv="Content-Type" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, text/html" charset="UTF-8"/>
+    <link href='http://fonts.googleapis.com/css?family=Open+Sans:400italic,600italic,700italic,400,600,700,800' rel='stylesheet' type='text/css'>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/templatemo_misc.css">
+    <link rel="stylesheet" href="../css/templatemo_style.css">
+    <link rel="stylesheet" href="../css/right-eating-main-style.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="icon" href="../images/favicon.png" type="image/x-icon">
+</head>
+<style>
+.container {
+    border: solid 1px var(--site-border-color);
+    border-bottom-width: 0;
+}
+
+.mealtime__search {
+    min-width: 230px;
+    width: 40%;
+    height: 25px;
+    padding: 0 5px;
+    border: solid 1px #bbb;
+    background-color: #282828;
+}
+
+.clear-button{
+    border: solid 1px #bbb;
+    background-color: #282828;
+    color: white;
+}
+
+.save-button{
+    border: solid 1px #bbb;
+    background-color: #282828;
+    color: white;
+}
+
+.mealtime__food-description {
+    padding: 5px 10px;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    background-color: #282828;
+}
+
+.mealtime__food-image-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    padding: 5px;
+    background-color: #282828;
+}
+
+.mealtime__food-amount {
+    width: 50px;
+    background-color: #57fbc438;
+}
+
+.date-input {
+    width: 150px;
+    height: 30px;
+    color: white;
+    background-color: #57fbc438;
+}
+
+.mealtime-container {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+}
+
+.mealtime {
+    border: rgb(255, 255, 255) solid 1px;
+    border-radius: 8px;
+    min-width: 300px;
+    width: 48.5%;
+    margin-bottom: 10px;
+    background-color: #57fbc438;
+}
+
+.mealtime__header {
+    text-align: center;
+    color: white;
+}
+
+.mealtime__search-container {
+    display: flex;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px 10px;
+}
+
+.mealtime__food-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border-top: solid 1px var(--mealtime-border-color);
+    border-bottom: solid 1px var(--mealtime-border-color);
+    background-color: #282828;
+}
+
+.mealtime__food-amount-container {
+    width: 85px;
+}
+
+.mealtime__search-loop-image {
+    height: 80%;
+    margin: auto;
+}
+
+.clear-list-container {
+    text-align: center;
+}
+
+.mealtime__food-image {
+    height: 40px;
+}
+
+.clear {
+    margin: 15px;
+}
+
+.mealtime-save {
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.mealtime__search-loop {
+    height: 25px;
+    display: flex;
+    padding: 0 11px;
+    background: #282828;
+    border: solid 1px #bbb;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 600px) {
+    .mealtime {
+        width: 96%;
+    }
+}
+
+@media screen and (max-width: 660px) {
+    .title-input{font-size: 20px}
+}
+
+@media screen and (min-width: 661px) {
+    .title-input{font-size: 30px}
+}
+
+@media screen and (min-width: 1200px) {
+    .logo-text{font-size: 60px; color: #92bf24;}
+    .block-text-logo {padding-top: 100px; margin: 0 25% 0 25%; width: 50%;}
+    .regular-menu {font-size: 16px}
+}
+
+@media screen and (max-width: 1550px) {
+    .regular-menu {font-size: 11px}
+}
+
+@media screen and (max-width: 1199px) {
+    .logo-text{font-size: 40px; color: #92bf24;}
+    .block-text-logo {padding-top: 150px; margin: 0 25% 0 25%; width: 50%;}
+}
+
+@media screen and (min-width: 500px) {
+    .block-text-logo {padding-top: 150px; padding-left: 40px; margin: 0 25% 0 25%; width: 50%;}
+}
+
+@media screen and (min-width: 640px) {
+    .block-text-logo {padding-top: 380px; padding-left: 80px;}
+}
+
+@media screen and (max-width: 640px) {
+    .block-text-logo {padding-top: 170px;}
+}
+
+@media screen and (min-width: 770px) {
+    .block-text-logo {padding-top: 150px;}
+}
+
+.logo {margin: 10px 0 0;text-align: center; display: none;} 
+
+@media screen and (max-width: 769px) {
+    .templatemo_title {display: none !important;}
+    .logo {display: block !important;}
+/*         .logo-text {font-size: 40px;} */
+}
+</style>
+<style>
+    .load-wrapper{
+        position: relative;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 100%;
+        background-color: rgb(31,31,31);
+        z-index: 44;
+        overflow: hidden;
+    }
+    #load-wrapper-on-mealtime-recommendation {
+        position: absolute;
+    }
+    .load-wrapper-on-mealtime {
+        height: 200px;
+    }
+    .table-load-wrapper {
+        height: 600px;
+    }
+    .activity{
+        position: absolute;
+        left: -45%;
+        height: 100%;
+        width: 45%;
+        background-image: linear-gradient(to left, rgba(191, 191, 191, .05), rgba(191, 191, 191, .3), rgba(191, 191, 191, .6), rgba(191, 191, 191, .3), rgba(191, 191, 191, .05));
+        background-image: -moz-linear-gradient(to left, rgba(191, 191, 191, .05), rgba(191, 191, 191, .3), rgba(191, 191, 191, .6), rgba(191, 191, 191, .3), rgba(191, 191, 191, .05));
+        background-image: -webkit-linear-gradient(to left, rgba(191, 191, 191, .05), rgba(191, 191, 191, .3), rgba(191, 191, 191, .6), rgba(191, 191, 191, .3), rgba(191, 191, 191, .05));
+        animation: loading 1s infinite;
+        z-index: 45;
+    }
+
+    @keyframes loading {
+        0%{
+            left: -45%;
+        }
+        100%{
+            left: 100%;
+        }
+    }
+</style>
+<body class="scroll-body">
+    <header>
+        <div id="templatemo_home" class="templatemo_headerimg"><img src="../images/header.jpg" alt="templatemo header"></div>
+        <div class="templatemo_title logo-text logo"><span class="logo-text">Right </span>Eating</div>
+        <div class="templatemo_headerimg_cover"><img src="../images/templatemo_header.png" alt="templatemo header"></div>
+        <div class="templatemo_headerwrapper">
+        <div class="templatemo_menu">
+            <nav class="navbar navbar-default" role="navigation">
+                <div class="container-fluid">
+                    <div class="navbar-header">
+                        <button type="button" onclick="getElementById('bs-example-navbar-collapse-1').classList.toggle('collapse')" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1"><span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span></button>
+                    </div>
+                    <div id="top-menu">
+                        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                            <ul class="nav navbar-nav">
+                                <li><a class="menu first regular-menu" href="./profile.html"><span>Мой профиль</span></a></li>
+                                <li><a class="menu regular-menu" href="#"><span>Главная</span></a></li>
+                                <li><a class="menu regular-menu" href="#"><span>Добавление продуктов и блюд</span></a></li>
+                                <li><a class="menu regular-menu" href="./food-composition.html"><span>Химический состав продуктов</span></a></li>
+                                <li><a class="menu regular-menu" href="../index.html"><span>О программе</span></a></li>
+                                <li><a class="menu regular-menu" onclick="fetch('../../exitOnlyThere').then(() => {document.location.href = './login.html'})"><span>Выйти</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <div class="logo-text">
+            <div class="row">
+                <div class="col-sm-6 block-text-logo">
+                <div>
+                    <div class="templatemo_title logo-text"><span class="logo-text">Right </span>Eating</div>
+                </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </header>
+    <main>
+        <!--date-input-->
+        <div style="text-align: center;">
+            <div style="display: inline-block; padding-bottom: 15px;">
+        <div class="container input-container">
+            <h2 class="page-title title-input">
+                Ввод данных о съеденных блюдах за день
+            </h2>
+            <div class="input-container__date">
+                <span class="input-container__date-label ">
+                    Дата:
+                </span>
+                <input class="input-date__day date-input" maxlength="2"/>
+                <span>
+                    <select class="input-date__month date-input">
+                        <option disabled selected>Выберите месяц:</option>
+                        <option value="1">января</option>
+                        <option value="2">февраля</option>
+                        <option value="3">марта</option>
+                        <option value="4">апреля</option>
+                        <option value="5">мая</option>
+                        <option value="6">июня</option>
+                        <option value="7">июля</option>
+                        <option value="8">августа</option>
+                        <option value="9">сентября</option>
+                        <option value="10">октября</option>
+                        <option value="11">ноября</option>
+                        <option value="12">декабря</option>
+                    </select>
+                </span>
+                <input class="input-date__year date-input" maxlength="4"/>
+                года
+            </div>
+            </div>
+        </div>
+        </div>
+        <div style="margin: 0 0 30px;background-attachment: fixed;background-position: center;background-size: cover;background-image: url('../images/eats11.jpg');">
+            <div style="background: rgba(0, 0, 0, 0.77);padding: 20px 10px;position: relative;">
+                <div class="load-wrapper" id="load-wrapper-on-mealtime-recommendation">
+                    <div class="activity"></div>
+                </div>
+                <h2 style="text-align: center;margin-top: 5px;">Мы рекомендуем на <span class="mealtime-time"></span>:</h2>
+                <div style="width: max-content;margin: auto;font-size: 18px;color: #ccc;max-width: 100%;">
+                    <p id="mealtime-var-description" style="max-width: max-content;margin: 0 auto;"></p>
+                    <div style="display: flex;justify-content: space-evenly;padding: 30px 0 10px;">
+                        <button id="mealtime-var-ok" style="background: #699206;border-color: #92bf24;color: #eee;font-size: 15px;font-weight: 501;padding: 5px 15px;">Это и поем</button>
+                        <button id="mealtime-var-no" style="background: #e84c00;border-color: #cc4707;color: #eee;font-size: 15px;font-weight: 501;padding: 5px 15px;margin-left: 20px;">Давайте что-то другое</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--mealtime-lists-->
+        <div class="mealtime-container">
+            <div id="mealtime-first" class="mealtime">
+                <h3 class="mealtime__header">
+                    Первый завтрак
+                </h3>
+                <div class="mealtime__search-container"></div>
+                <div class="mealtime__food-list">
+                    <div class="load-wrapper load-wrapper-on-mealtime">
+                        <div class="activity"></div>
+                    </div>
+                </div>
+                <div class="clear-list-container">
+                    <button class="clear clear-button clear-list">Очистить список</button>
+                </div>
+            </div>
+            <div id="mealtime-second" class="mealtime">
+                <h3 class="mealtime__header">
+                    Второй завтрак
+                </h3>
+                <div class="mealtime__search-container"></div>
+                <div class="mealtime__food-list">
+                    <div class="load-wrapper load-wrapper-on-mealtime">
+                        <div class="activity"></div>
+                    </div>
+                </div>
+                <div class="clear-list-container">
+                    <button class="clear clear-button clear-list">Очистить список</button>
+                </div>
+            </div>
+            <div id="mealtime-third" class="mealtime">
+                <h3 class="mealtime__header">
+                    Обед
+                </h3>
+                <div class="mealtime__search-container"></div>
+                <div class="mealtime__food-list">
+                    <div class="load-wrapper load-wrapper-on-mealtime">
+                        <div class="activity"></div>
+                    </div>
+                </div>
+                <div class="clear-list-container">
+                    <button class="clear clear-button clear-list">Очистить список</button>
+                </div>
+            </div>
+            <div id="mealtime-fourth" class="mealtime">
+                    <h3 class="mealtime__header">
+                        Ужин
+                    </h3>
+                    <div class="mealtime__search-container"></div>
+                    <div class="mealtime__food-list">
+                        <div class="load-wrapper load-wrapper-on-mealtime">
+                            <div class="activity"></div>
+                        </div>
+                    </div>
+                    <div class="clear-list-container">
+                        <button class="clear clear-button clear-list">Очистить список</button>
+                    </div>
+                </div>
+        </div>
+        <div>
+            <div class="clear-list-container">
+                <button class="clear clear-button" id="clearAll">Очистить все списки</button>
+            </div>
+            <div class="mealtime-save">
+                <button class="mealtime-save__button save-button">
+                    Сохранить
+                </button>
+            </div>
+        </div>
+        <div class="container messages-container">
+        </div>
+        <div class="container summary-container">
+            <div class="table-container js-day-results-table">
+                <div class="load-wrapper table-load-wrapper">
+                    <div class="activity"></div>
+                </div>
+            </div>
+            <div class="result-container">
+            </div>
+        </div>
+    </main>
+    <footer>
+        Новосибирск, 2021
+    </footer>
+    <script src="../templates/inputApp.js"></script>
+    <script src="../js_modules/CookieFunctions.js"></script>
+    <script src="../js_modules/AuthenticationFunctions.js"></script>
+    <script src="../js_modules/DataFunctions.js"></script>
+    <script src="../js/inputApp.js"></script>
+</body>
+</html>

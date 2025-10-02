@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Right Eating &#8212; система учета питания</title>
+        <meta name="keywords" content="" />
+        <meta name="description" content="" />
+        <meta name="viewport" http-equiv="Content-Type" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, text/html" charset="UTF-8"/>
+        <link href='http://fonts.googleapis.com/css?family=Open+Sans:400italic,600italic,700italic,400,600,700,800' rel='stylesheet' type='text/css'>
+        <link rel="stylesheet" href="../css/bootstrap.min.css">
+        <link rel="stylesheet" href="../css/templatemo_misc.css">
+        <link rel="stylesheet" href="../css/templatemo_style.css">
+        <link rel="stylesheet" href="../css/right-eating-main-style.css">
+        <link rel="stylesheet" href="../css/main.css">
+        <link rel="icon" href="../images/favicon.png" type="image/x-icon">
+    </head>
+  <style>
+
+.container {
+    border: solid 1px var(--site-border-color);
+    border-bottom-width: 0;
+}
+
+@media screen and (max-width: 660px) {
+    .title-input{font-size: 20px}
+}
+
+@media screen and (min-width: 661px) {
+    .title-input{font-size: 30px}
+}
+
+@media screen and (min-width: 1200px) {
+    .logo-text{font-size: 60px; color: #92bf24;}
+    .block-text-logo {padding-top: 100px; margin: 0 25% 0 25%; width: 50%;}
+    .regular-menu {font-size: 16px}
+}
+
+@media screen and (max-width: 1550px) {
+    .regular-menu {font-size: 11px}
+}
+
+@media screen and (max-width: 1199px) {
+    .logo-text{font-size: 40px; color: #92bf24;}
+    .block-text-logo {padding-top: 150px; margin: 0 25% 0 25%; width: 50%;}
+}
+
+@media screen and (min-width: 500px) {
+    .block-text-logo {padding-top: 150px; padding-left: 40px; margin: 0 25% 0 25%; width: 50%;}
+}
+
+@media screen and (min-width: 640px) {
+    .block-text-logo {padding-top: 380px; padding-left: 80px;}
+}
+
+@media screen and (max-width: 640px) {
+    .block-text-logo {padding-top: 170px;}
+}
+
+@media screen and (min-width: 770px) {
+    .block-text-logo {padding-top: 150px;}
+}
+
+.logo {margin: 10px 0 0;text-align: center; display: none;} 
+
+@media screen and (max-width: 769px) {
+    .templatemo_title {display: none !important;}
+    .logo {display: block !important;}
+/*         .logo-text {font-size: 40px;} */
+}
+
+td{
+    width: 150px;
+    text-align: center;
+    padding: 10px 0;
+    border: solid #ddd;
+    border-width: 1px 0 0;
+    color: #c9c9c9;
+}
+
+th{
+    width: 150px;
+    text-align: center;
+    padding-right: 20px;
+    color: rgb(177, 177, 177);
+}
+
+
+
+.composition-table-container{
+    overflow-x: auto;
+}
+  </style>
+  <body class="scroll-body">
+    <!--headr-->
+    <div id="templatemo_home" class="templatemo_headerimg"><img src="../images/header.jpg" alt="templatemo header"></div>
+    <div class="templatemo_title logo-text logo"><span class="logo-text">Right </span>Eating</div> 
+    <div class="templatemo_headerimg_cover"><img src="../images/templatemo_header.png" alt="templatemo header"></div>
+    <div class="templatemo_headerwrapper">
+        <div class="templatemo_menu">
+            <nav class="navbar navbar-default" role="navigation">
+                <div class="container-fluid">
+                    <div class="navbar-header">
+                        <button type="button" onclick="getElementById('bs-example-navbar-collapse-1').classList.toggle('collapse')" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1"><span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span></button>
+                    </div>
+                    <div id="top-menu">
+                        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                            <ul class="nav navbar-nav">
+                                <li><a class="menu first regular-menu" href="./profile.html"><span>Мой профиль</span></a></li>
+                                <li><a class="menu regular-menu" href="index.html"><span>Главная</span></a></li>
+                                <li><a class="menu regular-menu" href="#"><span>Добавление продуктов и блюд</span></a></li>
+                                <li><a class="menu regular-menu" href="./food-composition.html"><span>Химический состав продуктов</span></a></li>
+                                <li><a class="menu regular-menu" href="../index.html"><span>О программе</span></a></li>
+                                <li><a class="menu regular-menu" onclick="fetch('../../exitOnlyThere').then(() => {document.location.href = './login.html'})"><span>Выйти</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <div class="logo-text">
+            <div class="row">
+                <div class="col-sm-6 block-text-logo">
+                <div>
+                    <div class="templatemo_title logo-text"><span class="logo-text">Right </span>Eating</div>
+                </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="container last-container composition-table-container">
+        <table class="composition-table js-day-results-table">
+        </table>
+    </div>
+    <footer>
+      Новосибирск, 2020
+    </footer>
+    <script src="../js_modules/CookieFunctions.js"></script>
+    <script src="../js_modules/AuthenticationFunctions.js"></script>
+    <script src="../js_modules/DataFunctions.js"></script>
+    <script src="../js/inputAppComposition.js"></script>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+	<meta name="viewport" http-equiv="Content-Type" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, text/html" charset="UTF-8"/>
+	<title>Right Eating - система учета питания</title>
+	<link rel="stylesheet" href="../css/right-eating-login-and-register-style.css">
+	<link rel="stylesheet" href="../css/templatemo_style.css">
+	<link rel="icon" href="../images/favicon.png" type="image/x-icon">
+	<script>window.active = 2;</script>
+    </head>
+    <body class="scroll-body">
+    	<div class="first-layer">
+	    <header class="header">
+		    <div class="templatemo_menu">
+			    <nav class="navbar navbar-default" role="navigation">
+				    <div class="container-fluid">
+					    <div class="navbar-header">
+						    <button type="button" onclick="getElementById('bs-example-navbar-collapse-1').classList.toggle('collapse')" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1"><span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span></button>
+					    </div>
+					    <div id="top-menu">
+						    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+							    <ul class="nav navbar-nav">
+								    <li><a class="menu first regular-menu" href="./food-composition.html"><span>Химический состав продуктов</span></a></li>
+								    <li><a class="menu regular-menu" href="../index.html"><span>О программе</span></a></li>
+							    </ul>
+						    </div>
+					    </div>
+				    </div>
+			    </nav>
+		    </div>
+	    </header>
+	    <div class="login-container-wrapper">
+		    <div class="login-container">
+			    <h1 class="page-title">
+				    Войти
+			    </h1>
+			    <p class="login-label">
+				    Логин:
+			    </p>
+			    <input type="text"    class="login-input"/>
+			    <p class="password-label">
+				    Пароль:
+			    </p>
+			    <input type="password" class="password-input"/>
+			    <div class="login-submit-wrapper">
+				    <button class="login-submit">
+					    Войти
+				    </button>
+				    <p class="register-link">Нет аккаунта?</p>
+				    <button class="" onclick="document.location.href = './register.html'">
+					    Зарегистрироваться
+				    </button>
+			    </div>
+		    </div>
+	    </div>
+    </div>
+	<div class="container image-wrapper">
+		<img src="../images/eats.jpg" class="login-background"/>
+	</div>
+		<script src="https://www.gstatic.com/firebasejs/8.2.5/firebase.js"></script>
+		<script src="https://www.gstatic.com/firebasejs/8.2.5/firebase-functions.js"></script>
+		<script src="../js_modules/CookieFunctions.js"></script>
+	<script src="../js_modules/AuthenticationFunctions.js"></script>
+	<script src="../js_modules/sha512.min.js"></script>
+        <script src="../js/inputAppLogin.js"></script>
+    </body>
+</html>

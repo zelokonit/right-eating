@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta name="viewport" http-equiv="Content-Type" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, text/html" charset="UTF-8"/>
+        <title>Right Eating - система учета питания</title>
+        <link rel="stylesheet" href="css/bootstrap.min.css">
+        <link rel="stylesheet" href="css/templatemo_style.css">
+        <link rel="icon" href="images/favicon.png" type="image/x-icon">
+
+        <!--style for index group-->
+        <style>
+
+            html{
+                scrollbar-color: #91bf24 #32312e;
+                scrollbar-width: auto;
+            }
+
+            a {
+                cursor: pointer;
+            }
+
+            ::-webkit-scrollbar-button {
+                background-image: none;
+                background-repeat:no-repeat;
+                width:6px;
+                height: 0
+            }
+
+            ::-webkit-scrollbar-track {
+                background-color:#32312e;
+                box-shadow: 0 0 3px #000 inset;
+            }
+
+            ::-webkit-scrollbar-thumb {
+                -webkit-border-radius: 5px;
+                border-radius: 5px;
+                background-color:#91bf24;
+                box-shadow: 0 1px 1px #fff inset;
+                background-image:url('https://yraaa.ru/_pu/24/59610063.png');
+                background-position:center;
+                background-repeat:no-repeat;
+            }
+
+            ::-webkit-resizer{
+                background-image: none;
+                background-repeat:no-repeat;
+                width:7px;
+                height: 0;
+            }
+
+            ::-webkit-scrollbar{
+                width: 11px;
+            }
+
+            input {
+                -moz-appearance: textfield;
+            }
+
+            input::-webkit-outer-spin-button,
+            input::-webkit-inner-spin-button {
+                -webkit-appearance: none;
+            }
+
+            .container {
+                border: solid 1px var(--site-border-color);
+                border-bottom-width: 0;
+            }
+
+            body {
+                overflow-x: hidden;
+                font-family: sans-serif !important;
+            }
+
+            @media screen and (max-width: 660px) {
+                .title-input{font-size: 20px}
+            }
+
+            @media screen and (min-width: 661px) {
+                .title-input{font-size: 30px}
+            }
+
+            @media screen and (min-width: 1200px) {
+                .logo-text{font-size: 60px; color: #92bf24;}
+                .block-text-logo {padding-top: 100px; margin: 0 25% 0 25%; width: 50%;}
+                .regular-menu {font-size: 16px}
+            }
+
+            @media screen and (max-width: 1550px) {
+                .regular-menu {font-size: 11px}
+            }
+
+            @media screen and (max-width: 1199px) {
+                .logo-text{font-size: 40px; color: #92bf24;}
+                .block-text-logo {padding-top: 150px; margin: 0 25% 0 25%; width: 50%;}
+            }
+
+            @media screen and (min-width: 500px) {
+                .block-text-logo {padding-top: 150px; padding-left: 40px; margin: 0 25% 0 25%; width: 50%;}
+            }
+
+            @media screen and (min-width: 640px) {
+                .block-text-logo {padding-top: 380px; padding-left: 80px;}
+            }
+
+            @media screen and (max-width: 640px) {
+                .block-text-logo {padding-top: 170px;}
+            }
+
+            @media screen and (min-width: 770px) {
+                .block-text-logo {padding-top: 150px;}
+            }
+
+            .logo {margin: 10px 0 0;text-align: center; display: none;}
+
+            @media screen and (max-width: 769px) {
+                .templatemo_title {display: none !important;}
+                .logo {display: block !important;}
+            }
+        </style>
+
+        <!--style only for this page-->
+        <style>
+            ::selection {
+                color: #fff;
+                background-color: #699206;
+            }
+
+            @font-face {
+                font-family: "Cursive";
+                src: url("./fonts/italic.otf");
+            }
+
+            .one_quarter {
+                width: 25%;
+                padding: 0 10px;
+                margin: 0 0 20px;
+            }
+
+            .one_quarter h3 {
+                font-weight: bold;
+            }
+
+            .one_quarter p {
+                font-size: 14px;
+            }
+
+            .animated-img,
+            .animated-img img {
+                cursor: pointer;
+                display: inline-block;
+                position: relative;
+                -webkit-transition: all 0.3s ease;
+                transition: all 0.3s ease;
+                width: 100%;
+                margin: 0;
+            }
+
+            .animated-img:hover>a>img {
+                border-radius: 50%;
+                opacity: 0.7;
+            }
+
+            .animated-img:hover {
+                border-radius: 50%;
+                -webkit-transform: scale(0.9);
+                -ms-transform: scale(0.9);
+                transform: scale(0.9);
+                background: #fff;
+            }
+
+            .content-container {
+                max-width: 1000px;
+                padding: 20px 10px;
+                margin: auto;
+                color: #fff;
+            }
+
+            .content-container::after {
+                content: " ";
+                display: table;
+                clear: both;
+            }
+
+            .articles-container {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .two-blocks__img {
+                height: auto !important;
+                min-height: max-content;
+                display: flex;
+                border: solid 3px #4a4a4a;
+                background-size: cover;
+                background-position: center;
+            }
+
+            .two-blocks__img img {
+                width: 100%;
+                height: max-content;
+                margin: auto;
+                display: none;
+            }
+
+            #about-developers {
+                background-image: url("images/eats7.jpg");
+            }
+
+            #why-this {
+                background-image: url("images/eats11.jpg");
+            }
+
+            .content-row-with-bg {
+                background-attachment: fixed;
+                background-position: center;
+                background-size: cover;
+            }
+
+            .content-row {
+                padding: 0.01px;
+                position: relative;
+            }
+
+            .content-row__header {
+                font-size: 40px;
+                text-align: center;
+                color: #fff;
+                font-family: "Cursive";
+            }
+
+            .content-row-with-bg::before {
+                content: '';
+                display: inline-block;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.67);
+                position: absolute;
+                top: 0;
+                left: 0;
+            }
+
+            .content-row-with-bg>* {
+                position: relative;
+                z-index: 1;
+            }
+
+            .two-blocks {
+                display: flex;
+                justify-content: space-between;
+                flex-flow: row;
+                font-size: 16px;
+            }
+
+            .two-blocks::after {
+                display: none;
+            }
+
+            .two-blocks>* {
+                width: 48%;
+                height: max-content;
+            }
+
+            .two-blocks .content-row__header {
+                margin: 0 0 5px;
+            }
+
+            .parag {
+                text-indent: 25px;
+            }
+
+            .parag a[href] {
+                color: #92bf24;
+                font-weight: bold;
+            }
+
+            .link-button {
+                display: block;
+                padding: 10px 15px;
+                background-color: #92bf24;
+                color: #fff !important;
+                text-indent: 0;
+                width: max-content;
+                margin: 10px auto;
+                border: solid 1px #92bf24;
+                transition: all linear 0.3s;
+            }
+
+            .link-button:hover {
+                transform: scale(0.94);
+                background-color: #425c03;
+                box-shadow: 0 0 5px 5px #92bf24;
+            }
+
+            .dash {
+                display: inline-block;
+                margin-bottom: 8px;
+                border-top: solid 3px #92bf24;
+                width: 40px;
+            }
+
+            .vk-svg {
+                justify-content: center;
+                align-items: center;
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                display: none;
+            }
+
+            .animated-img:hover .vk-svg {
+                display: flex;
+            }
+
+            .vk-svg img {
+                height: 115px;
+            }
+
+            form {
+                padding: 0 10px;
+            }
+
+            form>* {
+                margin: 10px 0 0;
+                border: solid 1px #92bf24;
+            }
+
+            form input {
+                display: inline-block;
+                max-width: 300px;
+                background: #00000000;
+            }
+
+            form textarea {
+                max-width: 864px;
+                height: 150px;
+                resize: vertical;
+            }
+
+            form input,
+            form textarea {
+                color: #FFF;
+                width: 100%;
+                font-size: 15px!important;
+                padding: 5px 9px;
+                line-height: 1.4em;
+            }
+
+            form button {
+                color: #FFF;
+                background-color: #92bf24;
+                display: block;
+                cursor: pointer;
+                padding: 5px 11px;
+                font-size: 1.2em;
+                width: 210px;
+                margin-bottom: 10px;
+            }
+
+            form button:hover {
+                background: #00000000;
+            }
+
+            @media screen and (max-width: 863px) {
+                .two-blocks {
+                    display: block;
+                }
+
+                .two-blocks>* {
+                    width: 100%;
+                }
+
+                .two-blocks .content-row__header {
+                    margin: 10px 0 5px;
+                }
+
+                .two-blocks__img img {
+                    display: block;
+                }
+            }
+
+            @media screen and (max-width: 700px) {
+                .one_quarter {
+                    width: 50%;
+                }
+            }
+
+            @media screen and (max-width: 400px) {
+                .one_quarter {
+                    width: 100%;
+                }
+            }
+        </style>
+
+        <!--style for ad-->
+        <style>
+            .our-ads-container {display: flex; justify-content: space-between;}
+            .ad-container {display: block;position: relative;overflow: hidden;width: 48%;}
+            .ad-container img {width: 100%}
+            .ad-bottom {position: absolute;bottom: 0;height: 30%;left: 0;right: 0;background: linear-gradient(#0000, #000f);}
+            .ad-container .ad-bottom:before {background: #0000; height: 100%; width: 100%; content: ' '; display: block; transition: all linear 0.5s;}
+            .ad-container:hover .ad-bottom:before {background: #000b;}
+            .ad-container button {padding: 8px 20px;height: max-content;font-size: 18px;font-weight: bold;background-color: #111;color: #fff;border-color: #fff;border-radius: 15px;transition: all linear 0.5s;}
+            .ad-container button:hover {background: var(--ad-color);}
+            .ad-container p {font-size: 17px;text-transform: uppercase;text-align: left;padding-right: 4px;height: max-content;margin: 0;}
+            .ad-bottom__near-button {display: none;}
+            .ad-container p span {font-size: 18px;font-weight: bold;}
+            .ad-bottom > div {position: absolute;top: 0;bottom: 0;left: 0;right: 0;padding: 10px;display: flex;align-items: center;}
+            @media screen and (max-width: 1000px) {.ad-bottom > div {left: unset;width: 200%;flex-direction: row-reverse;animation: ad 10s infinite;}.ad-bottom div p:first-child {width: 50%;padding-left: 10px;}.ad-bottom button {margin: 0 15px 0 auto;}.ad-bottom__near-button {display: block;}}
+            @media screen and (max-width: 740px) {.ad-container {width: 70%;margin: auto;}}
+            @media screen and (max-width: 530px) {.ad-container {width: 100%}}
+            @keyframes ad {from{right: 100%;} 24%{right: 0;} 48%{right: 0;} 72%{right: -100%;} 88%{right: -100%;} to{right: -200%}}
+        </style>
+    </head>
+    <body>
+        <header>
+            <div id="templatemo_home" class="templatemo_headerimg"><img src="images/header.jpg" alt="templatemo header"></div>
+            <div class="templatemo_title logo-text logo"><span class="logo-text">Right </span>Eating</div>
+            <div class="templatemo_headerimg_cover"><img src="images/templatemo_header.png" alt="templatemo header"></div>
+            <div class="templatemo_headerwrapper">
+                <div class="templatemo_menu">
+                    <nav class="navbar navbar-default" role="navigation">
+                        <div class="container-fluid">
+                            <div class="navbar-header">
+                                <button type="button" onclick="getElementById('bs-example-navbar-collapse-1').classList.toggle('collapse')" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1"><span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span></button>
+                            </div>
+                            <div id="top-menu">
+                                <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                                    <ul class="nav navbar-nav">
+                                        <li><a class="menu first regular-menu" href="pages/profile.html"><span>Мой профиль</span></a></li>
+                                        <li><a class="menu regular-menu" href="pages/index.html"><span>Главная</span></a></li>
+                                        <li><a class="menu regular-menu" href="#"><span>Добавление продуктов и блюд</span></a></li>
+                                        <li><a class="menu regular-menu" href="pages/food-composition.html"><span>Химический состав продуктов</span></a></li>
+                                        <li><a class="menu regular-menu" onclick="fetch('../exitOnlyThere').then(() => {document.location.href = './login.html'})"><span>Выйти</span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+                </div>
+                <div class="logo-text">
+                    <div class="row">
+                        <div class="col-sm-6 block-text-logo">
+                            <div>
+                                <div class="templatemo_title logo-text"><span class="logo-text">Right </span>Eating</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </header>
+        <main>
+            <div class="content-container our-ads-container">
+                <div class="ad-container" style="--ad-color: #ff9118;">
+                    <a target="_blank" href="https://robotix-com.web.app/pages/uslugi.html">
+                        <img src="partners/images/robotix.jpg">
+                        <div class="ad-bottom">
+                            <div><p>сайты, веб-приложения, десктоп приложения и многое другое</p><button>Заказать</button><p class="ad-bottom__near-button">IT-услуги</p></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="ad-container" style="--ad-color: #ff9118;">
+                    <a href="https://robotix-com.web.app/pages/password_master.html">
+                        <img src="partners/images/KurlaComFull.png">
+                        <div class="ad-bottom">
+                            <div><p>сайты, веб-приложения, десктоп приложения и многое другое</p><button>Заказать</button><p class="ad-bottom__near-button">IT-услуги</p></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div class="content-row">
+                <div class="content-container two-blocks">
+                    <div class="two-blocks__img" style="background-image: url('images/eats10.jpg')"><img src="images/eats10.jpg"></div>
+                    <div><h2 class="content-row__header">Система учёта
+                        <span style="width: max-content; display: inline-block;">питания
+                            <i class="dash"></i>
+                        </span>
+                        </h2>
+                        <p class="parag">это веб-приложение, позволяющее следить за своим питанием. На данный момент оно доступно только для пользователей в возросте 11-13 лет, но в будущем планируется поддерживать другие возрастные категории. Вы можете сохранять данные, смотреть свои откланения от норм, расчитанные программой, и корректировать ваше питание в соответствии с ними. Также вы можете добавлять собственные продукты и собирать из продуктов блюда. В приложении предусмотрено 4-х разовое питание, заполнять все поля необязательно, так что любой приём пищи можно пропустить</p>
+                    </div>
+                </div>
+            </div>
+            <div class="content-row content-row-with-bg" id="why-this">
+                <h2 class="content-row__header">Почему вы должны выбрать именно это веб-приложение?</h2>
+                <div class="content-container articles-container">
+                    <div class="one_quarter">
+                        <div class="animated-img"><a><img alt="Александр Курлаев" src="images/AlexKurlaev.jpeg"></a></div>
+                        <h3>Возраст пользовате<wbr>лей</h3>
+                        <p>В большинстве аналогичных приложений есть нормы только для взрослых, а значит они не применимы для детей</p>
+                    </div>
+                    <div class="one_quarter">
+                        <div class="animated-img"><a><img alt="Игорь Кубакин" src="images/IgorKubakin.jpeg"></a></div>
+                        <h3>Поддержива<wbr>емые устройства</h3>
+                        <p>Благодаря тому, что это веб-приложение, им можно воспользоваться с любого устройства, где есть браузер и доступ в интернет</p>
+                    </div>
+                    <div class="one_quarter">
+                        <div class="animated-img"><a><img alt="Егор Куркин" src="images/EgorKurkin.jpeg"></a></div>
+                        <h3>1 аккаунт для всех устройств</h3>
+                        <p>Все ваши данные хранятся в базе данных и доступны по паре логина и пароля, поэтому чтобы воспользоваться данными введёнными с другого устройства, достаточно ввести свои логин и пароль</p>
+                    </div>
+                    <div class="one_quarter">
+                        <div class="animated-img"><a href="https://ru.wikipedia.org/wiki/Интернет-безопасность#Средства_защиты" target="_blank"><img alt="Себастьян Торрес" src="images/sebastianTorres.jpg"><div class="vk-svg"><img alt="twitter-icon" src="images/wiki.svg"></div></a></div>
+                        <h3>Безопасность</h3>
+                        <p>Мы используем защищённое соединение, кодируем ваш пароль и используем специальный id вместо пароля после того, как вы вошли, для проверки что вы - это вы, он обновляется при каждом выходе, поэтому похитить ваш пароль после того, как вы уже зашли, невозможно</p>
+                    </div>
+                </div>
+            </div>
+            <div class="content-row">
+                <div class="content-container two-blocks">
+                    <div>
+                        <h2 class="content-row__header">Как правильно питаться</h2>
+                        <p class="parag">Чтобы питаться правильно, необходимо следовать нормам потребления продуктов и микроэлементов. Здоровье напрямую зависит от того, достаточно ли в организме витаминов и минеральных веществ и нет ли их избытка. Вопреки распространённому заблуждению, что чем больше витаминов - тем лучше, передозировка некоторых витаминов и минеральных веществ может привести к плачевным результатам, подробнее о последствиях и нормах <a target="_blank" href="https://sites.google.com/view/dietology-children/потребность-в-основных-пищевых-веществах/витамины">здесь</a>. Рекомендуется питаться небольшими порциями 4 раза в день. Не стоит забывать про воду, так как потребность в ней, особенно у детей велика. Данный продукт основан на научно-исследовательской работе. <a class="link-button" target="_blank" href="https://sites.google.com/view/dietology-children/">К исследованию</a></p>
+                    </div>
+                    <div class="two-blocks__img" style="background-image: url('images/eats4.jpg')"><img src="images/eats4.jpg"></div>
+                </div>
+            </div>
+            <div class="content-row content-row-with-bg" id="about-developers">
+                <h2 class="content-row__header">Наша команда</h2>
+                <div class="content-container articles-container">
+                    <div class="one_quarter">
+                        <div class="animated-img"><a target="_blank" href="https://vk.com/id591928677"><img alt="Александр Курлаев" src="images/AlexKurlaev.jpeg"><div class="vk-svg"><img alt="vk-icon" src="images/vk.svg"></div></a></div>
+                        <h3>Александр Курлаев</h3>
+                        <p>Разработчик, текстовик, директор проекта</p>
+                    </div>
+                    <div class="one_quarter">
+                        <div class="animated-img"><a target="_blank" href="https://vk.com/ytkonos5"><img alt="Игорь Кубакин" src="images/mihailVashev.jpg"><div class="vk-svg"><img alt="vk-icon" src="images/vk.svg"></div></a></div>
+                        <h3>Михаил Ващев</h3>
+                        <p>Разработчик</p>
+                    </div>
+                    <div class="one_quarter">
+                        <div class="animated-img"><a target="_blank" href="https://vk.com/kurkinegornovosib"><img alt="Егор Куркин" src="images/EgorKurkin.jpeg"><div class="vk-svg"><img alt="vk-icon" src="images/vk.svg"></div></a></div>
+                        <h3>Егор Куркин</h3>
+                        <p>Верстальщик, тестировщик</p>
+                    </div>
+                    <div class="one_quarter">
+                        <div class="animated-img"><a target="_blank" href="https://vk.com/id561336933"><img alt="Себастьян Торрес" src="images/sebastianTorres.jpg"><div class="vk-svg"><img alt="twitter-icon" src="images/vk.svg"></div></a></div>
+                        <h3>Себастьян Торрес</h3>
+                        <p>Дизайнер, маркетолог</p>
+                    </div>
+                </div>
+            </div>
+            <div class="content-row">
+                <div class="content-container">
+                    <h2 class="content-row__header">Обратная связь</h2>
+                    <form id="feedback" action="../sendLetter" method="post" name="contact" target="frame">
+                        <input name="name" type="text" required placeholder="Ваше имя"><br>
+                        <input name="mail" type="email" required placeholder="example@email.com"><br>
+                        <input name="subject" type="text" required placeholder="Тема сообщения"><br>
+                        <textarea name="text" required placeholder="Сообщение"></textarea>
+                        <button type="submit" id="send">Отправить</button>
+                    </form>
+                </div>
+                <iframe name="frame" style="display: none"></iframe>
+            </div>
+        </main>
+        <footer>Новосибирск, 2021</footer>
+    </body>
+</html>

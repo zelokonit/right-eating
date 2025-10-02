@@ -1,0 +1,300 @@
+@media screen and (max-width: 387px) {
+  .under-header {
+    margin-top: 79px;
+  }
+}
+
+@media screen and (max-width: 276px) {
+  .under-header {
+    margin-top: 113px;
+  }
+}
+
+
+.page-title {
+  text-align: center;
+}
+
+.input-container {
+  margin-top: 45px;
+}
+
+.input-container__date {
+  padding: 0 1% 1%;
+  font-weight: bold;
+}
+
+.input-container__date-label {
+  font-size: 18px;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+
+.input-container__date input, 
+.input-container__date select {
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+  padding: 1px;
+  border: solid 1px lightgray;
+  height: 24px;
+  box-sizing: border-box;
+}
+
+.input-date__day {
+  width: 25px;
+}
+
+.input-date__month {
+  width: 95px;
+}
+
+.input-date__year {
+  width: 45px;
+}
+
+.mealtime-container {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+}
+
+.mealtime {
+  border: solid 1px var(--mealtime-border-color);
+  border-radius: 8px;
+  min-width: 300px;
+  width: 48.5%;
+  margin-bottom: 10px;
+  background-color: #57fbc438;
+}
+
+.mealtime__header {
+  text-align: center;
+}
+
+.mealtime__search-container {
+  display: flex;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px 10px;
+}
+
+.mealtime__search {
+  width: 160px;
+  height: 25px;
+  padding: 0 5px;
+  border: solid 1px #bbb;
+}
+
+.mealtime__search-close-firefox {
+  height: 22px;
+  width: 22px;
+  display: inline-block;
+  rotate: 45deg;
+  padding: 0 5px;
+}
+
+.mealtime__search-close {
+  width: auto;
+  height: 25px;
+  rotate: none;
+  display: flex;
+}
+
+.mealtime__search-close-image {
+  background: #0009;
+  margin: auto 0 auto -70px;
+  cursor: pointer;
+  height: 50%;
+}
+
+.mealtime__search-close-item {
+  width: 10px;
+  height: 10px;
+  float: left;
+  border: solid 1px gray;
+}
+
+.mealtime__search-close_first-item {
+  border-left: none;
+  border-top: none;
+}
+
+.mealtime__search-close_second-item {
+  border-right: none;
+  border-top: none;
+}
+
+.mealtime__search-close_third-item {
+  border-left: none;
+  border-bottom: none;
+}
+
+.mealtime__search-close_fourth-item {
+  border-right: none;
+  border-bottom: none;
+}
+
+.mealtime__food-list {
+  max-height: 200px;
+  overflow-y: auto;
+  border-top: solid 1px var(--mealtime-border-color);
+  border-bottom: solid 1px var(--mealtime-border-color);
+  background-color: white;
+}
+
+.mealtime__food {
+  display: flex;
+  border-bottom: solid 1px var(--mealtime-border-color);
+}
+
+.mealtime__food-undefined {
+  padding: 20px 15px;
+  text-align: center;
+}
+
+.mealtime__food:last-child {
+  border-bottom: none;
+}
+
+.mealtime__food-image-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  padding: 5px;
+}
+
+.mealtime__food-image {
+  height: 40px;
+}
+
+.mealtime__food-description {
+  padding: 5px 10px;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+}
+
+.mealtime__food-name {
+  flex-grow: 1;
+}
+
+.mealtime__food-amount-container {
+  width: 85px;
+}
+
+.mealtime__food-amount {
+  width: 50px;
+}
+
+.clear-list-container {
+  text-align: center;
+}
+
+.clear {
+  margin: 15px;
+}
+
+.mealtime-save {
+  padding-bottom: 10px;
+  text-align: center;
+}
+
+.mealtime-save__button {
+  font-size: 18px;
+  font-weight: bold;
+  color: blue;
+  padding: 5px 15px;
+}
+
+.messages-container {
+  display: none;
+  padding: 1%;
+}
+
+.messages-container_visible {
+  display: block;
+}
+
+.message {
+  display: flex;
+  border-bottom: solid 1px var(--mealtime-border-color);
+  padding: 6px;
+  color: red;
+  font-weight: bold;
+}
+
+.message:last-child {
+  border-bottom: none;
+}
+
+.summary-container {
+  padding-top: 10px;
+}
+
+.table-container {
+  overflow: auto;
+}
+
+.table {
+  border: solid 1px var(--summary-border-color);
+  border-collapse: collapse;
+  max-width: 97%;
+}
+
+.table__row_summary .table__cell {
+  font-weight: bold;
+}
+
+.table__row_deviation .table__cell {
+  color: red;
+  font-weight: bold;
+}
+
+.table__row-header {
+  text-align: left;
+}
+
+.table__column-header {
+  text-align: center;
+}
+
+.table__cell {
+  border: solid 1px var(--summary-border-color);
+  padding: 3px 10px;
+}
+
+td.table__cell {
+  text-align: right;
+}
+  
+.result {
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  color: #1a4e1a;
+  font-size: 18px;
+}
+
+.result_with-deviation {
+  color: #ef0000;
+  font-weight: bold;
+}
+
+.result-container {
+  padding: 10px;
+}
+
+.result_with-deviations {
+  color: #ff1919;
+  font-weight: bold;
+  text-align: center;
+  font-size: 18px;
+}
+
+#clearAll {
+  margin: 0 0 10px;
+}

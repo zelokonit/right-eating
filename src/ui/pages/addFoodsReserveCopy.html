@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Right Eating &#8212; система учета питания</title>
+        <meta name="keywords" content="" />
+        <meta name="description" content="" />
+        <meta name="viewport" http-equiv="Content-Type" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, text/html" charset="UTF-8"/>
+        <link href='http://fonts.googleapis.com/css?family=Open+Sans:400italic,600italic,700italic,400,600,700,800' rel='stylesheet' type='text/css'>
+        <link rel="stylesheet" href="../css/bootstrap.min.css">
+        <link rel="stylesheet" href="../css/templatemo_misc.css">
+        <link rel="stylesheet" href="../css/templatemo_style.css">
+        <link rel="stylesheet" href="../css/right-eating-main-style.css">
+        <link rel="stylesheet" href="../css/main.css">
+        <link rel="icon" href="../images/favicon.png" type="image/x-icon">
+    </head>
+  <style>
+
+.container {
+    border: solid 1px var(--site-border-color);
+    border-bottom-width: 0;
+}
+
+@media screen and (max-width: 660px) {
+    .title-input{font-size: 20px}
+}
+
+@media screen and (min-width: 661px) {
+    .title-input{font-size: 30px}
+}
+
+@media screen and (min-width: 1200px) {
+    .logo-text{font-size: 60px; color: #92bf24;}
+    .block-text-logo {padding-top: 100px; margin: 0 25% 0 25%; width: 50%;}
+    .regular-menu {font-size: 16px}
+}
+
+@media screen and (max-width: 1550px) {
+    .regular-menu {font-size: 11px}
+}
+
+@media screen and (max-width: 1199px) {
+    .logo-text{font-size: 40px; color: #92bf24;}
+    .block-text-logo {padding-top: 150px; margin: 0 25% 0 25%; width: 50%;}
+}
+
+@media screen and (min-width: 500px) {
+    .block-text-logo {padding-top: 150px; padding-left: 40px; margin: 0 25% 0 25%; width: 50%;}
+}
+
+@media screen and (min-width: 640px) {
+    .block-text-logo {padding-top: 380px; padding-left: 80px;}
+}
+
+@media screen and (max-width: 640px) {
+    .block-text-logo {padding-top: 170px;}
+}
+
+@media screen and (min-width: 770px) {
+    .block-text-logo {padding-top: 150px;}
+}
+
+.logo {margin: 10px 0 0;text-align: center; display: none;} 
+
+@media screen and (max-width: 769px) {
+    .templatemo_title {display: none !important;}
+    .logo {display: block !important;}
+/*         .logo-text {font-size: 40px;} */
+}
+
+td{
+    width: 150px;
+    text-align: center;
+    padding: 10px 0;
+    border: solid #ddd;
+    border-width: 1px 0 0;
+    color: #c9c9c9;
+}
+
+th{
+    width: 150px;
+    text-align: center;
+    padding-right: 20px;
+    color: rgb(177, 177, 177);
+}
+
+
+
+.composition-table-container{
+    overflow-x: auto;
+}
+
+/*! Добавление продуктов и блюд !*/
+  
+.add-container {
+    display: grid;
+    grid-gap: 5px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-rows: repeat(2, auto);
+	justify-content: center;
+}
+
+.addFoods, .addDishes {
+	margin: 10px;
+	border: 2px solid #91bf24;
+}
+
+.input_container {
+	padding-left: 30px;
+	padding-right: 30px;
+}
+
+.input {
+	border: 1px solid #91bf24;
+	margin-bottom: 7px;
+	padding: 5px;
+	width: 300px;
+	background: #00000000;
+}
+
+.image {
+	object-fit: cover;
+	width: 100%;
+	padding: 10px;
+}
+
+#sendFood, #sendDish {
+    color: #FFF;
+    background-color: #92bf24;
+    display: block;
+    cursor: pointer;
+    padding: 5px 11px;
+    width: 210px;
+	border: 1px solid #92bf24;
+	margin-bottom: 10px; 
+	margin-top: 10px; 
+}
+
+#sendFood:hover, #sendDish:hover{
+	background: #00000000;
+}
+
+@media screen and (max-width: 830px) { 
+	.input {
+		border: 1px solid #91bf24;
+		margin-bottom: 7px;
+		padding: 5px;
+		width: 95%;
+		background: #00000000;
+	}
+	
+	#sendFood, #sendDish {
+		color: #FFF;
+		background-color: #92bf24;
+		display: block;
+		cursor: pointer;
+		padding: 5px 11px;
+		width: 95%;
+		border: 1px solid #92bf24;
+		margin-bottom: 10px; 
+		margin-top: 10px; 
+	}
+}
+
+@media screen and (max-width: 400px) { 
+	.add-container {
+		display: grid;
+		grid-gap: 5px;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		grid-template-rows: repeat(2, auto);
+		justify-content: center;
+	}
+}
+
+.mealtime__food-list {
+	border: 1px solid #91bf24;
+	margin-bottom: 7px;
+	width: 100%;
+	background: #00000000;
+}
+
+.mealtime__food {
+	border-top: 1px;
+	border-left: 0px;
+	border-right: 0px;
+	border-bottom: 0px;
+	border-style: solid;
+	border-color: #91bf24;
+}
+
+.search {
+	margin-bottom: 7px;
+	padding: 5px 11px;
+	border: 1px solid #91bf24;
+	background: #91bf24;
+	margin-left: 10px;
+	color: #FFF;
+}
+
+.search:hover {
+	background: #00000000;
+}
+
+#sendDish {
+	margin-left: 30px;
+}
+
+.mealtime__food-amount {
+	background: #00000000;
+	border: 1px solid #91bf24;
+}
+
+#Ytka {
+	border-top: 0px;
+	border-left: 0px;
+	border-right: 0px;
+	border-bottom: 0px;
+	border-style: solid;
+	border-color: #91bf24;
+}
+
+.edit {
+	margin-right: 3px;
+	padding: 5px 11px;
+	border: 1px solid #009900;
+	background: #009900;
+	margin-left: 10px;
+	color: #FFF;
+}
+
+.delete {
+	margin-left: 3px;
+	padding: 5px 11px;
+	border: 1px solid #007a3f;
+	background: #007a3f;
+	margin-left: 10px;
+	color: #FFF;
+}
+
+
+.edit:hover, .delete:hover {
+	background: #00000000;
+}
+
+  </style>
+  <body class="scroll-body">
+    <!--headr-->
+    <div id="templatemo_home" class="templatemo_headerimg"><img src="../images/header.jpg" alt="templatemo header"></div>
+    <div class="templatemo_title logo-text logo"><span class="logo-text">Right </span>Eating</div> 
+    <div class="templatemo_headerimg_cover"><img src="../images/templatemo_header.png" alt="templatemo header"></div>
+    <div class="templatemo_headerwrapper">
+        <div class="templatemo_menu">
+            <nav class="navbar navbar-default" role="navigation">
+                <div class="container-fluid">
+                    <div class="navbar-header">
+                        <button type="button" onclick="getElementById('bs-example-navbar-collapse-1').classList.toggle('collapse')" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1"><span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span></button>
+                    </div>
+                    <div id="top-menu">
+                        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                            <ul class="nav navbar-nav">
+                                <li><a class="menu first regular-menu" href="./profile.html"><span>Мой профиль</span></a></li>
+                                <li><a class="menu regular-menu" href="index.html"><span>Главная</span></a></li>
+                                <li><a class="menu regular-menu" href="#"><span>Добавление продуктов и блюд</span></a></li>
+                                <li><a class="menu regular-menu" href="./food-composition.html"><span>Химический состав продуктов</span></a></li>
+                                <li><a class="menu regular-menu" href="../index.html"><span>О программе</span></a></li>
+                                <li><a class="menu regular-menu" onclick="fetch('../../exitOnlyThere').then(() => {document.location.href = './login.html'})"><span>Выйти</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <div class="logo-text">
+            <div class="row">
+                <div class="col-sm-6 block-text-logo">
+                <div>
+                    <div class="templatemo_title logo-text"><span class="logo-text">Right </span>Eating</div>
+                </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="container last-container composition-table-container">
+        <table class="composition-table js-day-results-table">
+        </table>
+    </div>
+	<h1>Добавить Продукт или Блюдо</h1>
+	<div class="add-container">
+		<div class="addFoods">
+			<img class="image" src="../images/foods.jpg"/>
+			<h2 align="center">Добавить Продукт</h2>
+			<div class="input_container">
+				<input class="input" name="name" type="text" required placeholder="Название Продукта"><br>
+				<input class="input" name="Ytka" type="number" required placeholder="Количество Белка в %"><br>
+				<input class="input" name="Ytka" type="number" required placeholder="Количество Жира в %"><br>
+				<input class="input" name="Ytka" type="number" required placeholder="Количество Углеводов в %"><br>
+				<button type="submit" id="sendFood">Добавить Продукт</button>
+			</div>
+		</div>
+		<div class="addDishes">
+			<img class="image" src="../images/dishes.jpg"/>
+			<h2 align="center">Добавить Блюдо</h2>
+			<div class="input_container">
+			<input class="input" name="name" type="text" required placeholder="Поиск Блюд..."><button class="search">Найти</button>
+                <div class="mealtime__food-list">
+            <div id="Ytka" class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/apricot_juice.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Абрикосовый сок
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/orange.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Апельсин
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/acidophilus.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Ацидофилин
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/banane.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Банан
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Борщ вегетарианский
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/bun.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Булочка
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Бульон из курицы и риса
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/ham.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Ветчина
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Винегрет
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/grapes.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Виноград
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/cherry.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Вишня
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/beef.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Говядина
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/peas.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Горох
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/mushroom.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Грибы
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/pear.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Груша
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Гуляш
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/jam.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Джем
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/melon.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Дыня
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/marshmallow.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Зефир
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Зразы
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/turkey.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Индейка
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/cacao.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Какао
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/common_plaice.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Камбала
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/cabbage.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Капуста
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/potato.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Картофель
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/buckwheat.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Каша гречневая
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/semolina.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Каша манная
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/oats.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Каша овсяная
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/millet.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Каша пшенная
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/chum_salmon.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Кета
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/kefir.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Кефир
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Кисель
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/sausage.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Колбаса
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Компот
+                </div>
+					<button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/coffe.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Кофе
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/hen.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Курица
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/green_onion.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Лук зеленый (перо)
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/pasta.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Макаронные изделия
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/raspberry.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Малина
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/tangerine.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Мандарины
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/marmalade.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Мармелад
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/butter.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Масло сливочное
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/milk.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Молоко
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Молочный суп с лапшой
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/carrot.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Морковь
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Мусс
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/honey.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Мёд
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/cucumber.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Огурец
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Оладьи
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Омлет
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/liver.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Печень
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/hardtack.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Печенье галеты
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/cookie.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Печенье сдобное
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/tomato.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Помидор
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/donut.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Пончик
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/curdled_milk.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Простокваша
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Пуддинг из капусты
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Рагу из овощей
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Рассольник
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/rice.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Рис
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Салат из зелёного лука
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Салат из картофеля
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Салат из моркови
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/beetroot.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Свекла
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/pork.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Свинина
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/herring.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Сельдь
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Сладкий пирог
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/plum.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Слива
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/sour_cream.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Сметана
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/frankfurter.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Сосиска
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Суп из овощей
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Суп из фасоли
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/cheese.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Сыр
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Сырники
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/cottage_cheese.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Творог
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/pumpkin.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Тыква
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/kidney_bean.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Фасоль
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/halva.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Халва
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/bread_wheat.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Хлеб пшеничный
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/bread_rye.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Хлеб ржаной
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/tea.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Чай
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/chocolate.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Шоколад молочный
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/Naidi.Fotku">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Щи с мясом
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+  
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/apple.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Яблоко
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+            <div class="mealtime__food">
+              <div class="mealtime__food-image-wrapper">
+                <img class="mealtime__food-image" src="../images/egg_hen.png">
+              </div>
+              <div class="mealtime__food-description">
+                <div class="mealtime__food-name">
+                  Яйцо куриное
+                </div>
+                <button class="edit">Редактировать</button><button class="delete">Удалить</button>
+              </div>
+            </div> 
+		</div>
+            </div>
+				<button type="submit" id="sendDish">Добавить Блюдо</button>
+			</div>
+		</div>
+    <footer>
+		Новосибирск, 2020
+    </footer>
+    <script src="../js_modules/CookieFunctions.js"></script>
+    <script src="../js_modules/AuthenticationFunctions.js"></script>
+    <script src="../js_modules/DataFunctions.js"></script>
+  </body>
+</html>

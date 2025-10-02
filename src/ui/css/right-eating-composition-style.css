@@ -1,0 +1,29 @@
+.composition-table-container {
+  padding: 1%;
+  display: flex;
+  justify-content: center;
+  background-color: #ffff003b;
+}
+
+.composition-table {
+  border-color: bisque;
+  border-collapse: collapse;
+  max-width: 97%
+}
+
+.composition-table__cell {
+  border: solid 1px #ffbf0ce3;
+  padding: 3px 8px;
+}
+
+@media screen and (max-width: 472px) {
+  .under-header {
+    margin-top: 79px;
+  }
+}
+
+@media screen and (max-width: 311px) {
+  .under-header {
+    margin-top: 113px;
+  }
+}
